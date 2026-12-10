@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A group network security investigation for AP Cybersecurity Unit 3.">
+<title>Investigate | Cedar Branch Library</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">CB</span> Cedar Branch Library</a><span class="course">AP Cybersecurity · Unit 3</span></div></header>
+<nav class="milestones" aria-label="Project milestones"><div class="wrap nav-inner"><a href="index.html">Overview</a><a href="risks.html">1. Analyze risks</a><a href="design.html">2. Design defenses</a><a href="rules.html">3. Test firewall rules</a><a href="incident.html" aria-current="page">4. Investigate</a><a href="reference.html">Test reference</a></div></nav>
+<main id="main" tabindex="-1">
+<div class="wrap content">
+<section id="incident" class="milestone">
+  <div class="section-title"><p class="eyebrow">MILESTONE 4</p><h1>Investigate the print slowdown</h1><p>Review the original network’s logs from study night, then answer the <a href="#incident-questions">investigation prompts</a>.</p></div>
+  <p class="note">These excerpts come from the original network. All four sources use the same library clock.</p>
+  <div class="incident-logs">
+    <table class="log">
+      <caption>Wi-Fi controller</caption>
+      <thead><tr><th scope="col">Time</th><th scope="col">Event</th></tr></thead>
+      <tbody>
+        <tr><td>18:39</td><td><code>event=joined device=D08 network=Guest</code></td></tr>
+        <tr><td>18:41</td><td><code>event=joined device=D17 network=Guest</code></td></tr>
+        <tr><td>18:46</td><td><code>event=left device=D08 network=Guest</code></td></tr>
+      </tbody>
+    </table>
+    <table class="log">
+      <caption>Network monitor</caption>
+      <thead><tr><th scope="col">Time</th><th scope="col">Event</th></tr></thead>
+      <tbody>
+        <tr><td>18:42</td><td><code>device=S04 network=Staff dst=Circulation service=HTTPS connection=completed alert=none</code></td></tr>
+        <tr><td>18:44</td><td><code>device=D17 network=Guest dst=Print-Server service=HTTPS connection=completed alert=guest-to-internal</code></td></tr>
+        <tr><td>18:46</td><td><code>device=D22 network=Guest dst=Public-Web service=HTTPS connection=completed alert=none</code></td></tr>
+      </tbody>
+    </table>
+    <table class="log">
+      <caption>Print queue snapshots</caption>
+      <thead><tr><th scope="col">Time</th><th scope="col">Event</th></tr></thead>
+      <tbody>
+        <tr><td>18:40</td><td><code>printer=A status=ready jobs_waiting=1</code></td></tr>
+        <tr><td>18:45</td><td><code>printer=A status=paused jobs_waiting=12</code></td></tr>
+        <tr><td>18:49</td><td><code>printer=A status=paused jobs_waiting=15</code></td></tr>
+      </tbody>
+    </table>
+    <table class="log">
+      <caption>Help desk ticket log</caption>
+      <thead><tr><th scope="col">Time</th><th scope="col">Ticket note</th></tr></thead>
+      <tbody>
+        <tr><td>18:43</td><td>Front desk requested a Wi-Fi sign for the study room.</td></tr>
+        <tr><td>18:47</td><td>Two patrons reported that their submissions went through. Neither saw pages come out at Printer A.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel investigation-prompts" id="incident-questions">
+    <h2>Investigation prompts</h2>
+    <ol>
+      <li><strong>Describe</strong> the sequence leading up to the slowdown. Use three observations from at least two logs.</li>
+      <li><strong>Determine</strong> whether the logs establish what caused the backlog. Explain your reasoning using specific log details. Identify one additional source or field that could help resolve the question.</li>
+      <li><strong>Describe</strong> two improvements. Explain which weakness each addresses.</li>
+    </ol>
+  </div>
+  <div class="panel final-panel"><div><h3>Take your reasoning to the test</h3><p>Check that your reference includes a labeled design, an ordered rule set, and observations that support your incident findings.</p></div><a class="button" href="reference.html">Open printable reference</a></div>
+</section>
+</div>
+</main>
+<footer class="wrap footer">AP Cybersecurity Unit 3 · Cedar Branch Library is a fictional case.</footer>
+</body>
+</html>

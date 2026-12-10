@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A group network security investigation for AP Cybersecurity Unit 3.">
+<title>Design defenses | Cedar Branch Library</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">CB</span> Cedar Branch Library</a><span class="course">AP Cybersecurity · Unit 3</span></div></header>
+<nav class="milestones" aria-label="Project milestones"><div class="wrap nav-inner"><a href="index.html">Overview</a><a href="risks.html">1. Analyze risks</a><a href="design.html" aria-current="page">2. Design defenses</a><a href="rules.html">3. Test firewall rules</a><a href="incident.html">4. Investigate</a><a href="reference.html">Test reference</a></div></nav>
+<main id="main" tabindex="-1">
+<div class="wrap content">
+<section id="design" class="milestone">
+  <div class="section-title"><p class="eyebrow">MILESTONE 2</p><h1>Design the hardened network</h1><p>Sketch a segmented network. Label each zone or VLAN, place the devices, and show where traffic between zones is filtered. Explain one wireless control, one device-hardening control, and how your segmentation limits the harm if one device is compromised.</p></div>
+  <div class="panel" id="requirements"><h3>Service requirements</h3>
+  <ul class="requirements">
+    <li><strong>Guests</strong> need public web access and HTTPS access to the print submission service.</li>
+    <li><strong>The public print server</strong> sends jobs directly to the public printers using Internet Printing Protocol (IPP). Only the print server needs direct access to those printers.</li>
+    <li><strong>The IT workstation</strong> needs HTTPS access to the management interfaces on switches and access points. Administrative sign-in is still required. Regular staff and guests do not need access to these interfaces.</li>
+    <li><strong>Staff computers</strong> need HTTPS access to the circulation system to check out books and manage patron accounts. Guest devices do not need to reach it.</li>
+  </ul>
+  <p class="note">Place the public print server, printers, device management interfaces, and circulation system in separate filtered zones. Show how Guest, Staff, and the IT workstation reach their approved destinations through the firewall. The checker leaves public web access, basic network services, and replies to approved connections outside this exercise.</p></div>
+</section>
+</div>
+</main>
+<footer class="wrap footer">AP Cybersecurity Unit 3 · Cedar Branch Library is a fictional case.</footer>
+</body>
+</html>

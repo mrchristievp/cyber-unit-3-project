@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A group network security investigation for AP Cybersecurity Unit 3.">
+<title>Analyze risks | Cedar Branch Library</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">CB</span> Cedar Branch Library</a><span class="course">AP Cybersecurity · Unit 3</span></div></header>
+<nav class="milestones" aria-label="Project milestones"><div class="wrap nav-inner"><a href="index.html">Overview</a><a href="risks.html" aria-current="page">1. Analyze risks</a><a href="design.html">2. Design defenses</a><a href="rules.html">3. Test firewall rules</a><a href="incident.html">4. Investigate</a><a href="reference.html">Test reference</a></div></nav>
+<main id="main" tabindex="-1">
+<div class="wrap content">
+<section id="risks" class="milestone">
+  <div class="section-title"><p class="eyebrow">MILESTONE 1</p><h1>Analyze the current network</h1><p>Review the network diagram, configuration snapshot, and asset inventory.</p></div>
+  <figure class="topology"><figcaption><strong>Current network</strong><span>Before your redesign</span></figcaption>
+  <div class="diagram"><div class="node edge"><strong>Internet</strong></div><div class="connector" aria-hidden="true"></div><div class="node edge"><strong>Edge router / firewall</strong><small>Filters traffic at the internet boundary</small></div><div class="connector" aria-hidden="true"></div>
+  <div class="shared"><strong>Shared internal VLAN</strong><p>Both Wi-Fi networks and the wired systems connect to the same internal VLAN.</p><ul><li>Guest Wi-Fi devices</li><li>Staff Wi-Fi and wired desks</li><li>Print server and printers</li><li>Switch and access point management</li><li>Circulation system</li></ul></div>
+  </div></figure>
+  <div class="incident-logs">
+    <table class="log artifact-table">
+      <caption>Network configuration snapshot</caption>
+      <thead><tr><th scope="col">Setting</th><th scope="col">Current value</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Guest Wi-Fi</th><td>Open network. Client isolation disabled. Mapped to the shared internal VLAN.</td></tr>
+        <tr><th scope="row">Staff Wi-Fi</th><td>Shared password issued to staff and temporary workers. Mapped to the shared internal VLAN.</td></tr>
+        <tr><th scope="row">Unused wall jacks</th><td>Two active switch ports on the shared internal VLAN.</td></tr>
+        <tr><th scope="row">Switch and access point management</th><td>Interfaces reachable on the shared internal VLAN. Administrative sign-in required.</td></tr>
+        <tr><th scope="row">Edge firewall</th><td>Filters at the internet boundary. Traffic within the shared VLAN can stay on the switch.</td></tr>
+      </tbody>
+    </table>
+    <table class="log artifact-table">
+      <caption>Asset inventory excerpt</caption>
+      <thead><tr><th scope="col">Asset</th><th scope="col">Data or service</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Circulation system</th><td>Checkout and patron account management. Stores account and borrowing records.</td></tr>
+        <tr><th scope="row">Public print server and printers</th><td>HTTPS job submission and print delivery for homework and public services.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel final-panel"><div><h2>Analyze the evidence</h2><p><strong>Identify</strong> three risks, including a wireless risk and a device or network configuration risk. For each, describe the setting that creates the risk and <strong>explain</strong> a possible consequence for the affected asset.</p></div></div>
+</section>
+</div>
+</main>
+<footer class="wrap footer">AP Cybersecurity Unit 3 · Cedar Branch Library is a fictional case.</footer>
+</body>
+</html>

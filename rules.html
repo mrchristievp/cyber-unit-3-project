@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A group network security investigation for AP Cybersecurity Unit 3.">
+<title>Test firewall rules | Cedar Branch Library</title>
+<link rel="stylesheet" href="styles.css">
+<script src="rules.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">CB</span> Cedar Branch Library</a><span class="course">AP Cybersecurity · Unit 3</span></div></header>
+<nav class="milestones" aria-label="Project milestones"><div class="wrap nav-inner"><a href="index.html">Overview</a><a href="risks.html">1. Analyze risks</a><a href="design.html">2. Design defenses</a><a href="rules.html" aria-current="page">3. Test firewall rules</a><a href="incident.html">4. Investigate</a><a href="reference.html">Test reference</a></div></nav>
+<main id="main" tabindex="-1">
+<div class="wrap content">
+<section id="rules" class="milestone">
+  <div class="section-title"><p class="eyebrow">MILESTONE 3</p><h1>Build an ordered firewall policy</h1><p>The checker covers public printing, device management, and staff circulation. It checks new connections from top to bottom and uses the first rule that matches the source, destination, and service. Traffic with no match is denied.</p></div>
+  <div class="incident-logs">
+    <table class="log artifact-table rule-artifact">
+      <caption>Draft management policy excerpt</caption>
+      <thead><tr><th scope="col">Order</th><th scope="col">Action</th><th scope="col">Source</th><th scope="col">Destination</th><th scope="col">Service</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>Deny</td><td>Any</td><td>Device Management</td><td>HTTPS</td></tr>
+        <tr><th scope="row">2</th><td>Allow</td><td>IT Workstation</td><td>Device Management</td><td>HTTPS</td></tr>
+        <tr><th scope="row">Default</th><td>Deny</td><td>Any</td><td>Any</td><td>Any</td></tr>
+      </tbody>
+    </table>
+    <table class="log">
+      <caption>Firewall log from the draft policy trial</caption>
+      <thead><tr><th scope="col">Time</th><th scope="col">Event</th></tr></thead>
+      <tbody><tr><td>09:16</td><td><code>source=IT-Workstation destination=Device-Management service=HTTPS action=denied</code></td></tr></tbody>
+    </table>
+    <p class="note draft-prompt"><strong>Determine</strong> which draft rule accounts for the logged denial. <strong>Explain</strong> a change that lets IT connect while keeping regular staff blocked. Then build your own four-rule policy below.</p>
+  </div>
+  <div class="workbench" id="workbench">
+    <div class="workbench-top"><div><h3>Rule checker</h3><p>Use <a href="design.html#requirements">the service requirements</a> to write four allow rules. Trace the connections and record one printing result, one management result, and how the two circulation results differ.</p></div><button id="add-rule" type="button">Add rule</button></div>
+    <p class="empty" id="empty">Add your first rule. With an empty policy, all test traffic reaches the default deny.</p>
+    <ol id="rule-list" class="rule-list" aria-label="Firewall rules in processing order"></ol>
+    <div class="default">Default rule <strong>Deny all unmatched traffic</strong></div>
+    <form id="trace-form" class="trace-form">
+      <label>Traffic to trace<select id="traffic" aria-describedby="trace-description"></select></label>
+      <button type="submit">Trace traffic</button>
+    </form>
+    <p class="note" id="trace-description">To test your change to the draft, add its broad deny temporarily and move it above or below your IT allow rule. Trace both IT and staff management traffic.</p>
+    <p id="trace-result" class="trace-result" role="status" aria-live="polite">Select a traffic example and run a trace.</p>
+    <noscript><p>JavaScript is required for tracing. You can still trace your rules by hand from top to bottom.</p></noscript>
+  </div>
+</section>
+</div>
+</main>
+<footer class="wrap footer">AP Cybersecurity Unit 3 · Cedar Branch Library is a fictional case.</footer>
+</body>
+</html>
