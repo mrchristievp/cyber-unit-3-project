@@ -1,0 +1,74 @@
+.network-builder { margin-bottom: 1.4rem; }
+.network-builder h2 { margin-bottom: .5rem; }
+.network-builder > p { color: var(--muted); }
+.network-path {
+  display: grid;
+  grid-template-columns: auto 1rem minmax(0, 1.45fr) 1rem minmax(0, 1fr);
+  align-items: center;
+  max-width: 55rem;
+  margin-block: 1.25rem .95rem;
+}
+.network-path .node { padding: .65rem .85rem; }
+.firewall-node label { margin-bottom: .3rem; font-size: .94rem; }
+.firewall-node select { font-size: .94rem; }
+.vlan-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
+.vlan-zone {
+  min-width: 0;
+  min-height: 7.1rem;
+  padding: .65rem;
+  border: 1px dashed #8191b8;
+  border-radius: .65rem;
+  background: #f7f9ff;
+}
+.vlan-zone h3 { margin-bottom: .55rem; font-size: .94rem; }
+.vlan-original {
+  grid-column: 1 / -1;
+  min-height: 6.5rem;
+  background: #e5f7ef;
+  border: 1px solid #92c9ae;
+}
+.vlan-devices { display: grid; gap: .35rem; }
+.vlan-original .vlan-devices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.vlan-zone.is-drop-target { outline: 2px solid #3759c5; outline-offset: 1px; background: var(--light-blue); }
+.device-card, .place-device {
+  padding: .42rem .6rem;
+  min-height: 2.75rem;
+  font-size: .9rem;
+  border: 1px solid #a6b3d1;
+  color: #213573;
+  background: white;
+}
+.device-card { width: 100%; justify-content: flex-start; text-align: left; cursor: grab; user-select: none; }
+.device-card:active { cursor: grabbing; }
+.device-card.is-dragging { opacity: .45; }
+.device-preview {
+  position: fixed;
+  z-index: 4;
+  max-width: min(16rem, 60vw);
+  pointer-events: none;
+  padding: .45rem .6rem;
+  border: 1px solid #3352b0;
+  border-radius: .45rem;
+  background: #eaf0ff;
+  box-shadow: 0 .2rem .5rem #14233e33;
+  color: #213573;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.device-card:hover, .place-device:hover { background: var(--light-blue); }
+.device-card[aria-pressed="true"] { border-color: #3352b0; background: #dbe6ff; box-shadow: inset 0 0 0 1px #3352b0; }
+.vlan-empty { color: var(--muted); font-size: .88rem; }
+.vlan-zone .place-device { margin-top: .45rem; }
+.network-builder [hidden] { display: none; }
+.move-status { min-height: 1.55em; margin-top: .65rem; }
+.network-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+.network-feedback { margin-top: .8rem; padding: .65rem .85rem; border-left: .25rem solid #a44f14; background: #fff1e6; }
+.network-feedback[data-result="pass"] { border-color: #18744b; background: #e4f6ec; }
+.network-feedback ul { margin: .35rem 0 0; padding-left: 1.2rem; }
+@media (max-width: 55rem) {
+  .vlan-board, .vlan-original .vlan-devices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 39rem) {
+  .network-path { grid-template-columns: 1fr; }
+  .network-builder { padding-inline: .75rem; }
+}

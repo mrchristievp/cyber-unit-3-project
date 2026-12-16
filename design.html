@@ -6,6 +6,8 @@
 <meta name="description" content="A group network security investigation for AP Cybersecurity Unit 3.">
 <title>Design defenses | Cedar Branch Library</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="design.css">
+<script src="design.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -14,7 +16,41 @@
 <main id="main" tabindex="-1">
 <div class="wrap content">
 <section id="design" class="milestone">
-  <div class="section-title"><p class="eyebrow">MILESTONE 2</p><h1>Design the hardened network</h1><p>Sketch a segmented network. Label each zone or VLAN, place the devices, and show where traffic between zones is filtered. Explain one wireless control, one device-hardening control, and how your segmentation limits the harm if one device is compromised.</p></div>
+  <div class="section-title"><p class="eyebrow">MILESTONE 2</p><h1>Design the hardened network</h1><p>Rearrange the network below, then sketch your design on the project reference. Label the VLANs and show where traffic between them is filtered. Explain one wireless control, one device-hardening control, and how segmentation limits harm if a device is compromised.</p></div>
+  <div class="panel network-builder" id="network-builder" aria-labelledby="builder-title" hidden>
+    <h2 id="builder-title">Rearrange the network</h2>
+    <p>Drag a device or service to a VLAN. You can also select a card, then select <strong>Place here</strong> in the destination VLAN. Check your layout when you're ready.</p>
+    <div class="network-path" aria-label="Network path">
+      <div class="node"><strong>Internet</strong></div>
+      <div class="connector" aria-hidden="true"></div>
+      <div class="node firewall-node">
+        <label for="filter-location">Router / firewall filters traffic</label>
+        <select id="filter-location">
+          <option value="edge">At the internet boundary</option>
+          <option value="zones">At the internet boundary and between VLANs</option>
+        </select>
+      </div>
+      <div class="connector" aria-hidden="true"></div>
+      <div class="node"><strong>Managed switch and access points</strong><small>Carry the VLANs below</small></div>
+    </div>
+    <div id="vlan-board" class="vlan-board"></div>
+    <template id="vlan-template">
+      <section class="vlan-zone">
+        <h3></h3>
+        <div class="vlan-devices"></div>
+        <p class="vlan-empty">Drop a card here</p>
+        <button type="button" class="place-device" hidden>Place here</button>
+      </section>
+    </template>
+    <p id="network-move-status" class="move-status" role="status"></p>
+    <p><a href="#requirements">Review service requirements</a></p>
+    <div class="network-actions">
+      <button id="check-network" type="button">Check design</button>
+      <button id="reset-network" type="button" class="place-device">Reset to original</button>
+    </div>
+    <div id="network-feedback" class="network-feedback" aria-live="polite" hidden></div>
+  </div>
+  <noscript><p>Enable JavaScript to rearrange the network, or use the service requirements to sketch a design on paper.</p></noscript>
   <div class="panel" id="requirements"><h3>Service requirements</h3>
   <ul class="requirements">
     <li><strong>Guests</strong> need public web access and HTTPS access to the print submission service.</li>
